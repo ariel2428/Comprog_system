@@ -1,0 +1,59 @@
+{
+  "bookings": [
+    {
+      "id": 1,
+      "name": "ariel a. rodriguez",
+      "contact": "09705752428",
+      "guests": 2,
+      "datetime": "2026-05-30T17:30",
+      "room_id": 3,
+      "room_name": "Room 103",
+      "status": "Cancelled",
+      "payment": {
+        "method": "Cash",
+        "ref": "TXN-882792",
+        "amount": 2200.0,
+        "paid_at": "2026-05-23T14:28:43.167561"
+      },
+      "created_at": "2026-05-23T14:28:25.698471",
+      "deleted": true
+    },
+    {
+      "id": 2,
+      "name": "Elmher Jay L. Sale",
+      "contact": "09705752428",
+      "guests": 2,
+      "datetime": "2026-05-29T17:00",
+      "room_id": 1,
+      "room_name": "Room 101",
+      "status": "Reserved",
+      "payment": {
+        "method": "Cash",
+        "ref": "TXN-554476",
+        "amount": 1500.0,
+        "paid_at": "2026-05-23T16:16:58.855569"
+      },
+      "created_at": "2026-05-23T16:16:38.993321",
+      "deleted": false
+    },
+    {
+      "id": 3,
+      "name": "Alwyn Orense",
+      "contact": "09705752428",
+      "guests": 4,
+      "datetime": "2026-05-29T21:26",
+      "room_id": 13,
+      "room_name": "Room 402",
+      "status": "Reserved",
+      "payment": {
+        "method": "Cash",
+        "ref": "TXN-277826",
+        "amount": 3500.0,
+        "paid_at": "2026-05-23T16:23:12.312093"
+      },
+      "created_at": "2026-05-23T16:23:03.024637",
+      "deleted": false
+    }
+  ],
+  "next_id": 4
+}

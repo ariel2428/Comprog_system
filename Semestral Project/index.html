@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Go on Stay Hotel — Booking System</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="window">
+  <div class="topbar"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+
+  <!-- HOME -->
+  <div class="screen home active" id="home">
+    <div class="home-left">
+      <div>
+        <span class="home-sys-label">Management System</span>
+        <div class="home-sys-title">Go on Stay Hotel<br>System</div>
+        <div class="hotel-card">
+          <h2>Hotel Information</h2>
+          <div class="hotel-row"><span class="lbl">Location</span><span class="val">Balayan, Batangas, Philippines</span></div>
+          <div class="hotel-row"><span class="lbl">Contact</span><span class="val">0912*******</span></div>
+          <div class="hotel-row"><span class="lbl">Email</span><span class="val">GoOnStayHotel07@gmail.com</span></div>
+          <div class="hotel-row"><span class="lbl">Hours</span><span class="val">24 hrs Open</span></div>
+          <div class="hotel-desc">Beachfront resort sa Balayan, Batangas. Perfect for family at barkada with infinity pool at sunset view.<br><div class="rating-badge">⭐ 4.8 / 5 · Active</div></div>
+        </div>
+      </div>
+      <div class="home-footer-left">
+        <div class="fb-icon">f</div>
+        <span style="color:rgba(255,255,255,.55);font-size:11px;">www.facebook.com/Go on Stay Hotel</span>
+      </div>
+    </div>
+    <div class="home-right">
+      <div class="home-right-title">Welcome Back</div>
+      <div class="home-right-sub">What would you like to do?</div>
+      <div class="menu-divider"></div>
+      <div class="home-menu">
+        <button onclick="navRooms()">🛏 Make a Booking</button>
+        <button onclick="navView()">📋 View Reservations</button>
+        <button onclick="navUpdate()">✏️ Update Reservations</button>
+        <button onclick="navCancel()">✕ Cancel Reservations</button>
+        <button onclick="window.location.href='/admin'" style="border-color:#1a7f8e;color:#1a7f8e;">🔐 Admin Panel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROOMS SELECTION -->
+  <div class="screen" id="rooms">
+    <div class="screen-accent"></div><div class="screen-accent2"></div>
+    <div class="title-box">SELECT A ROOM</div>
+    <div style="display:flex;gap:14px;margin-bottom:10px;align-items:center;">
+      <span style="font-size:11px;color:var(--muted);">Click an available room to select it, then proceed to booking.</span>
+      <div style="display:flex;gap:12px;margin-left:auto;">
+        <span style="font-size:11px;display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--success);display:inline-block;"></span>Available</span>
+        <span style="font-size:11px;display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--danger);display:inline-block;"></span>Occupied</span>
+      </div>
+    </div>
+    <div class="rooms-scroll">
+      <div class="rooms-grid" id="rooms-grid">Loading rooms…</div>
+    </div>
+    <div class="bottom-left"><button class="btn-light" onclick="showScreen('home')">BACK</button></div>
+    <div class="bottom-right"><button class="btn-dark" id="room-next-btn" onclick="goToBookingForm()" disabled>NEXT: FILL DETAILS →</button></div>
+  </div>
+
+  <!-- BOOKING FORM -->
+  <div class="screen" id="booking">
+    <div class="screen-accent"></div><div class="screen-accent2"></div>
+    <div class="title-box">NEW BOOKING</div>
+    <div class="booking-layout">
+      <div class="booking-left">
+        <div class="sec-label">Guest Details</div>
+        <div class="form-group"><label>Guest Name</label><input type="text" id="b-name" placeholder="Enter full name"></div>
+        <div class="form-group"><label>Contact No.</label><input type="text" id="b-contact" placeholder="09XX XXX XXXX"></div>
+        <div class="form-group"><label>No. of Guests</label><input type="number" id="b-guests" placeholder="1" min="1"></div>
+        <div class="form-group"><label>Check-In Date/Time</label><input type="datetime-local" id="b-datetime"></div>
+        <div style="margin-top:10px;padding:10px 12px;background:rgba(26,127,142,.08);border-left:3px solid var(--teal);border-radius:0 6px 6px 0;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:4px;">Selected Room</div>
+          <div id="selected-room-display" style="font-size:13px;font-weight:600;color:var(--navy);">—</div>
+        </div>
+      </div>
+      <div class="booking-right">
+        <div class="greeting">✦ Greetings to the Customer</div>
+        <div class="h-info-title">Hotel Info</div>
+        <p><strong>Name</strong> Go on Stay Hotel</p>
+        <p><strong>Location</strong> Balayan, Batangas</p>
+        <p><strong>Contact</strong> 0912*******</p>
+        <p><strong>Email</strong> GoOnStayHotel07@gmail.com</p>
+        <p><strong>Hours</strong> 24 hrs Open</p>
+        <p style="margin-top:12px;font-size:11px;color:rgba(255,255,255,.45);line-height:1.7;">Beachfront resort sa Balayan, Batangas. Perfect for family &amp; barkada.</p>
+      </div>
+    </div>
+    <div class="bottom-left"><button class="btn-light" onclick="showScreen('rooms')">BACK</button></div>
+    <div class="bottom-right"><button class="btn-dark" onclick="goToConfirm()">NEXT: CONFIRM →</button></div>
+  </div>
+
+  <!-- CONFIRM -->
+  <div class="screen" id="confirm">
+    <div class="screen-accent"></div><div class="screen-accent2"></div>
+    <div class="title-box">CONFIRM BOOKING DETAILS</div>
+    <div class="confirm-layout">
+      <div class="confirm-card">
+        <div class="notice">📋 Please review your booking details before proceeding to payment.</div>
+        <div class="sec-label">Booking Summary</div>
+        <div class="confirm-row"><span class="cl">Guest Name</span><span class="cv" id="c-name">—</span></div>
+        <div class="confirm-row"><span class="cl">Contact No.</span><span class="cv" id="c-contact">—</span></div>
+        <div class="confirm-row"><span class="cl">No. of Guests</span><span class="cv" id="c-guests">—</span></div>
+        <div class="confirm-row"><span class="cl">Date &amp; Time</span><span class="cv" id="c-datetime">—</span></div>
+        <div class="confirm-row"><span class="cl">Room</span><span class="cv" id="c-room">—</span></div>
+        <div class="confirm-row"><span class="cl">Room Rate</span><span class="cv" id="c-rate">—</span></div>
+      </div>
+      <div class="confirm-side">
+        <div class="confirm-icon">🏨</div>
+        <h3>Go on Stay Hotel</h3>
+        <p>Balayan, Batangas<br>Philippines</p>
+        <p style="margin-top:8px;font-size:10px;color:rgba(201,148,58,.8);font-weight:600;">Click BACK to edit details<br>or proceed to payment.</p>
+      </div>
+    </div>
+    <div class="bottom-left"><button class="btn-light" onclick="showScreen('booking')">BACK</button></div>
+    <div class="bottom-right"><button class="btn-dark" onclick="submitBookingAndPay()">PROCEED TO PAYMENT →</button></div>
+  </div>
+
+  <!-- VIEW -->
+  <div class="screen" id="view">
+    <div class="screen-accent"></div><div class="screen-accent2"></div>
+    <div class="title-box">VIEW RESERVATIONS</div>
+    <div class="view-scroll">
+      <div class="list-wrap">
+        <table class="list-table">
+          <thead><tr><th>#</th><th>Guest Name</th><th>Contact No.</th><th>Guests</th><th>Room</th><th>Date &amp; Time</th><th>Payment</th><th>Amount</th><th>Status</th></tr></thead>
+          <tbody id="view-body"><tr><td colspan="9" class="list-empty">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="bottom-left"><button class="btn-light" onclick="showScreen('home')">BACK</button></div>
+  </div>
+
+  <!-- CANCEL -->
+  <div class="screen" id="cancel-screen">
+    <div class="screen-accent"></div><div class="screen-accent2"></div>
+    <div class="title-box">CANCEL RESERVATIONS</div>
+    <div class="cancel-layout">
+      <div class="cancel-list-col">
+        <div class="list-wrap">
+          <table class="list-table">
+            <thead><tr><th>#</th><th>Guest Name</th><th>Contact No.</th><th>Guests</th><th>Room</th><th>Date &amp; Time</th><th>Status</th></tr></thead>
+            <tbody id="cancel-body"><tr><td colspan="7" class="list-empty">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="cancel-detail-col empty" id="cancel-detail">
+        <div class="cd-icon">👆</div>
+        <h3>Select a Guest</h3>
+        <p class="cd-hint">Click on a <strong style="color:var(--gold-lt);">Reserved</strong> guest from the list to see details and cancel.</p>
+      </div>
+    </div>
+    <div class="bottom-left"><button class="btn-light" onclick="showScreen('home')">BACK</button></div>
+  </div>
+
+  <!-- UPDATE LIST -->
+  <div class="screen" id="update-list">
+    <div class="screen-accent"></div><div class="screen-accent2"></div>
+    <div class="title-box">UPDATE RESERVATIONS</div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Click a reservation to edit it.</p>
+    <div class="list-wrap" style="overflow-y:auto;max-height:calc(100% - 130px);">
+      <table class="list-table">
+        <thead><tr><th>#</th><th>Guest Name</th><th>Contact No.</th><th>Guests</th><th>Room</th><th>Date &amp; Time</th><th>Status</th></tr></thead>
+        <tbody id="update-body"><tr><td colspan="7" class="list-empty">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="bottom-left"><button class="btn-light" onclick="showScreen('home')">BACK</button></div>
+  </div>
+
+  <!-- EDIT -->
+  <div class="screen" id="edit">
+    <div class="screen-accent"></div><div class="screen-accent2"></div>
+    <div class="title-box">EDIT BOOKING</div>
+    <div class="edit-layout">
+      <div style="flex:1;">
+        <div class="sec-label">Guest Details</div>
+        <div class="form-group"><label>Guest Name</label><input type="text" id="e-name" placeholder="Enter guest name"></div>
+        <div class="form-group"><label>Contact No.</label><input type="text" id="e-contact" placeholder="09XX XXX XXXX"></div>
+        <div class="form-group"><label>No. of Guests</label><input type="number" id="e-guests" placeholder="1" min="1"></div>
+        <div class="form-group"><label>Date and Time</label><input type="datetime-local" id="e-datetime"></div>
+      </div>
+      <div class="booking-right" style="width:200px;">
+        <div class="greeting">✦ Editing Reservation</div>
+        <div class="h-info-title">Tip</div>
+        <p style="font-size:11px;color:rgba(255,255,255,.55);line-height:1.8;">Update any field then click UPDATE to save changes. Status will remain unchanged.</p>
+      </div>
+    </div>
+    <div class="bottom-left"><button class="btn-light" onclick="showScreen('update-list')">BACK</button></div>
+    <div class="bottom-right"><button class="btn-dark" onclick="doUpdate()">UPDATE →</button></div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="screen" id="success">
+    <div class="screen-accent"></div><div class="screen-accent2"></div>
+    <div class="title-box">RESERVATION SUCCESSFUL!</div>
+    <div class="success-layout">
+      <div style="flex:1;">
+        <div class="sec-label">Booking Summary</div>
+        <div class="s-row"><span class="sl">Guest</span><span class="sv" id="s-name">—</span></div>
+        <div class="s-row"><span class="sl">Contact</span><span class="sv" id="s-contact">—</span></div>
+        <div class="s-row"><span class="sl">No. of Guests</span><span class="sv" id="s-guests">—</span></div>
+        <div class="s-row"><span class="sl">Room</span><span class="sv" id="s-room">—</span></div>
+        <div class="s-row"><span class="sl">Date &amp; Time</span><span class="sv" id="s-datetime">—</span></div>
+        <div class="s-row"><span class="sl">Payment</span><span class="sv" id="s-payment">—</span></div>
+        <div class="s-row"><span class="sl">Amount Paid</span><span class="sv" id="s-amount">—</span></div>
+        <div class="s-row"><span class="sl">Reference</span><span class="sv" id="s-ref">—</span></div>
+      </div>
+      <div class="success-right">
+        <div class="success-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="s-tag">Reservation Confirmed</div>
+        <div class="s-sub">Thank you for booking!</div>
+      </div>
+    </div>
+    <div class="bottom-right"><button class="btn-dark" onclick="showScreen('home')">GO TO HOME →</button></div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="pay-overlay" id="pay-overlay">
+  <div class="pay-modal">
+    <div class="pay-topbar">
+      <div class="dot" style="background:#ff5f57;width:11px;height:11px;border-radius:50%;"></div>
+      <div class="dot" style="background:#ffbc2e;width:11px;height:11px;border-radius:50%;"></div>
+      <div class="dot" style="background:#28ca41;width:11px;height:11px;border-radius:50%;"></div>
+    </div>
+    <div class="pay-body">
+      <!-- STEP 1 -->
+      <div class="pay-step active" id="pay-start">
+        <h2>Payment System</h2>
+        <div id="pay-guest-banner"></div>
+        <button class="pay-btn" onclick="payGoStep('pay-method')">Start Payment →</button>
+        <button class="pay-btn-back" onclick="cancelPayment()">← BACK TO BOOKING</button>
+      </div>
+      <!-- STEP 2 -->
+      <div class="pay-step" id="pay-method">
+        <h2>Transaction</h2>
+        <div id="pay-guest-banner2"></div>
+        <div style="margin:14px 0 10px;padding:12px 14px;background:rgba(26,127,142,.08);border-left:3px solid var(--teal);border-radius:0 6px 6px 0;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:4px;">Room Rate (Auto-filled)</div>
+          <div style="font-size:22px;font-weight:700;color:var(--teal);">₱<span id="pay-show-amount">0.00</span></div>
+        </div>
+        <input type="hidden" id="pay-amount">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:12px 0 6px;">Select Method</div>
+        <div class="pay-option" onclick="selectPayMethod(this,'Cash')">💵 &nbsp; Cash</div>
+        <div class="pay-option" onclick="selectPayMethod(this,'GCash')">📱 &nbsp; GCash (QR)</div>
+        <div class="pay-option" onclick="selectPayMethod(this,'PayMaya')">💳 &nbsp; PayMaya (QR)</div>
+        <div class="pay-receipt"><b>Summary</b>Amount: ₱<span id="pay-show-amount2">0.00</span><br>Method: <span id="pay-method-display">None</span></div>
+        <button class="pay-btn" onclick="payProceed()">Proceed →</button>
+        <button class="pay-btn-back" onclick="payGoStep('pay-start')">← BACK</button>
+      </div>
+      <!-- STEP 3: QR -->
+      <div class="pay-step" id="pay-qr">
+        <h2 id="pay-qr-title">QR Payment</h2>
+        <div class="qr-box">
+          <p id="pay-qr-label">Scan to Pay</p>
+          <img id="pay-qr-img" alt="QR Code" width="200" height="200">
+          <p style="margin-top:8px;font-size:12px;color:var(--text);">Amount: ₱<span id="pay-qr-amount"></span></p>
+        </div>
+        <button class="pay-btn" onclick="payDone()">✔ I've Paid</button>
+        <button class="pay-btn-back" onclick="payGoStep('pay-method')">← BACK</button>
+      </div>
+      <!-- STEP 4: SUCCESS -->
+      <div class="pay-step" id="pay-success">
+        <div style="text-align:center;padding:8px 0;">
+          <div class="check-circle">✔</div>
+          <h2>Payment Successful!</h2>
+          <div class="pay-receipt">
+            <b>Receipt</b>
+            Guest: <span id="pay-s-guest">—</span><br>
+            Amount: ₱<span id="pay-s-amount">—</span><br>
+            Method: <span id="pay-s-method">—</span><br>
+            Reference: <span id="pay-s-ref">—</span>
+          </div>
+          <button class="pay-btn" onclick="payConfirm()">CONFIRM &amp; FINISH →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = '/api';
+let pendingBookingId   = null;
+let selectedRoomId     = null;
+let selectedRoomName   = '';
+let selectedRoomRate   = 0;
+let payMethod = '';
+let payAmount = 0;
+let payRef    = '';
+let currentBookingData = null;
+
+/* ── HELPERS ── */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function fmtDT(dt) {
+  if (!dt) return '—';
+  try { return new Date(dt).toLocaleString('en-PH', { dateStyle:'medium', timeStyle:'short' }); }
+  catch(e) { return dt; }
+}
+function badgeHtml(status) {
+  const cls = status === 'Cancelled' ? 's-cancelled' : 's-reserved';
+  return '<span class="sbadge ' + cls + '">● ' + status + '</span>';
+}
+async function apiFetch(path, opts={}) {
+  const res = await fetch(API + path, {
+    headers:{'Content-Type':'application/json'},
+    ...opts
+  });
+  return res.json();
+}
+
+/* ── ROOMS ── */
+async function navRooms() {
+  showScreen('rooms');
+  selectedRoomId = null; selectedRoomName = ''; selectedRoomRate = 0;
+  const btn = document.getElementById('room-next-btn');
+  btn.disabled = true;
+  document.getElementById('rooms-grid').innerHTML = 'Loading rooms…';
+
+  try {
+    const rooms = await apiFetch('/rooms');
+    const grid  = document.getElementById('rooms-grid');
+    if (!rooms.length) { grid.innerHTML = '<p style="color:var(--muted);">No rooms available.</p>'; return; }
+
+    // FIX: Build cards using data attributes instead of inline onclick with JSON.stringify
+    // This avoids broken HTML from quotes inside onclick="" attributes
+    grid.innerHTML = rooms.map(r => {
+      const occupied = r.status === 'Occupied';
+      return '<div class="room-card' + (occupied ? ' occupied' : '') + '" ' +
+        'data-id="' + r.id + '" ' +
+        'data-name="' + String(r.name).replace(/&/g,'&amp;').replace(/"/g,'&quot;') + '" ' +
+        'data-rate="' + r.rate + '" ' +
+        'data-occupied="' + occupied + '" ' +
+        'id="rc-' + r.id + '">' +
+        '<div class="room-status-dot ' + (occupied ? 'dot-occ' : 'dot-avail') + '"></div>' +
+        '<div class="room-num">' + r.name + '</div>' +
+        '<div class="room-type">' + r.type + '</div>' +
+        '<div class="room-rate">₱' + Number(r.rate).toLocaleString() + '/night</div>' +
+        '<div class="room-cap">👤 ' + r.capacity + ' pax · ' + r.beds + '</div>' +
+        '</div>';
+    }).join('');
+
+    // FIX: Attach click listeners via JS — safe, no quote-escaping issues
+    grid.querySelectorAll('.room-card').forEach(card => {
+      card.addEventListener('click', function() {
+        if (this.dataset.occupied === 'true') return;
+        selectRoom(
+          parseInt(this.dataset.id),
+          this.dataset.name,
+          false,
+          parseFloat(this.dataset.rate)
+        );
+      });
+    });
+
+  } catch(e) {
+    document.getElementById('rooms-grid').innerHTML = '<p style="color:var(--danger);">Could not load rooms. Is Flask running?</p>';
+  }
+}
+
+function selectRoom(id, name, occupied, rate) {
+  if (occupied) return;
+  document.querySelectorAll('.room-card').forEach(c => c.classList.remove('selected-room'));
+  const card = document.getElementById('rc-' + id);
+  if (card) card.classList.add('selected-room');
+  selectedRoomId   = id;
+  selectedRoomName = name;
+  selectedRoomRate = parseFloat(rate) || 0;
+  document.getElementById('room-next-btn').disabled = false;
+}
+
+function goToBookingForm() {
+  if (!selectedRoomId) return;
+  document.getElementById('selected-room-display').textContent =
+    selectedRoomName + ' — ₱' + selectedRoomRate.toLocaleString() + '/night';
+  showScreen('booking');
+}
+
+/* ── BOOKING → CONFIRM ── */
+function goToConfirm() {
+  const name    = document.getElementById('b-name').value.trim();
+  const contact = document.getElementById('b-contact').value.trim();
+  const guests  = document.getElementById('b-guests').value.trim();
+  const dt      = document.getElementById('b-datetime').value;
+  if (!name)    { alert('Please enter the guest name.'); return; }
+  if (!contact) { alert('Please enter the contact number.'); return; }
+  if (!guests || parseInt(guests) < 1) { alert('Please enter the number of guests.'); return; }
+  if (!dt)      { alert('Please select a date and time.'); return; }
+  document.getElementById('c-name').textContent     = name;
+  document.getElementById('c-contact').textContent  = contact;
+  document.getElementById('c-guests').textContent   = guests + ' person(s)';
+  document.getElementById('c-datetime').textContent = fmtDT(dt);
+  document.getElementById('c-room').textContent     = selectedRoomName;
+  document.getElementById('c-rate').textContent     = '₱' + selectedRoomRate.toLocaleString() + '/night';
+  showScreen('confirm');
+}
+
+async function submitBookingAndPay() {
+  const name    = document.getElementById('b-name').value.trim();
+  const contact = document.getElementById('b-contact').value.trim();
+  const guests  = parseInt(document.getElementById('b-guests').value);
+  const dt      = document.getElementById('b-datetime').value;
+
+  if (!name || !contact || !guests || !dt || !selectedRoomId) {
+    alert('Please fill in all booking details.');
+    showScreen('booking');
+    return;
+  }
+
+  try {
+    const result = await apiFetch('/bookings', {
+      method:'POST',
+      body:JSON.stringify({ name, contact, guests, datetime:dt, room_id:selectedRoomId, room_name:selectedRoomName })
+    });
+    if (result.error) { alert('Error: ' + result.error); return; }
+    pendingBookingId = result.id;
+    currentBookingData = result;
+    openPaymentModal(result);
+  } catch(e) {
+    alert('Could not create booking. Is Flask running?');
+  }
+}
+
+/* ── PAYMENT MODAL ── */
+function openPaymentModal(booking) {
+  payMethod = '';
+  payAmount = selectedRoomRate;
+  payRef    = '';
+
+  const banner = '<div class="guest-banner">' +
+    '<div class="gb-label">Booking Info</div>' +
+    '<div class="gb-name">' + booking.name + '</div>' +
+    '<div class="gb-meta">' + booking.guests + ' guest(s) · ' + booking.room_name + ' · ' + fmtDT(booking.datetime) + '</div>' +
+    '</div>';
+  document.getElementById('pay-guest-banner').innerHTML  = banner;
+  document.getElementById('pay-guest-banner2').innerHTML = banner;
+
+  document.getElementById('pay-amount').value             = selectedRoomRate;
+  document.getElementById('pay-show-amount').textContent  = selectedRoomRate.toFixed(2);
+  document.getElementById('pay-show-amount2').textContent = selectedRoomRate.toFixed(2);
+  document.getElementById('pay-method-display').textContent = 'None';
+  document.querySelectorAll('.pay-option').forEach(o => o.classList.remove('selected'));
+
+  payGoStep('pay-start');
+  document.getElementById('pay-overlay').classList.add('active');
+  document.querySelector('.pay-body').scrollTop = 0;
+}
+
+function payGoStep(id) {
+  document.querySelectorAll('.pay-step').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const body = document.querySelector('.pay-body');
+  if (body) body.scrollTop = 0;
+}
+
+async function cancelPayment() {
+  document.getElementById('pay-overlay').classList.remove('active');
+  if (pendingBookingId) {
+    try {
+      await fetch(API + '/bookings/' + pendingBookingId, { method: 'DELETE' });
+    } catch(e) { /* silent */ }
+    pendingBookingId = null;
+    currentBookingData = null;
+  }
+  showScreen('booking');
+}
+
+function selectPayMethod(el, m) {
+  document.querySelectorAll('.pay-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  payMethod = m;
+  document.getElementById('pay-method-display').textContent = m;
+}
+
+function payProceed() {
+  if (!payAmount || payAmount <= 0) { alert('Invalid room rate. Please go back and select a room.'); return; }
+  if (!payMethod) { alert('Please select a payment method.'); return; }
+  if (payMethod === 'GCash' || payMethod === 'PayMaya') {
+    document.getElementById('pay-qr-title').textContent  = payMethod + ' QR Payment';
+    document.getElementById('pay-qr-label').textContent  = 'Scan to Pay via ' + payMethod;
+    document.getElementById('pay-qr-amount').textContent = payAmount.toFixed(2);
+    const data = payMethod + ' PAYMENT\nMerchant: Go on Stay Hotel\nAmount: PHP ' + payAmount.toFixed(2) + '\nBooking ID: ' + pendingBookingId;
+    document.getElementById('pay-qr-img').src =
+      'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(data);
+    payGoStep('pay-qr');
+  } else {
+    payDone();
+  }
+}
+
+function payDone() {
+  payRef = 'TXN-' + Math.floor(Math.random() * 900000 + 100000);
+  document.getElementById('pay-s-guest').textContent  = currentBookingData ? currentBookingData.name : '—';
+  document.getElementById('pay-s-amount').textContent = payAmount.toFixed(2);
+  document.getElementById('pay-s-method').textContent = payMethod;
+  document.getElementById('pay-s-ref').textContent    = payRef;
+  payGoStep('pay-success');
+}
+
+async function payConfirm() {
+  if (!pendingBookingId) { alert('Booking ID missing. Please restart.'); return; }
+  try {
+    const b = await apiFetch('/bookings/' + pendingBookingId + '/pay', {
+      method:'POST',
+      body:JSON.stringify({ method:payMethod, ref:payRef, amount:payAmount })
+    });
+    document.getElementById('pay-overlay').classList.remove('active');
+
+    document.getElementById('s-name').textContent     = b.name;
+    document.getElementById('s-contact').textContent  = b.contact;
+    document.getElementById('s-guests').textContent   = b.guests;
+    document.getElementById('s-room').textContent     = b.room_name || '—';
+    document.getElementById('s-datetime').textContent = fmtDT(b.datetime);
+    document.getElementById('s-payment').textContent  = b.payment ? b.payment.method : '—';
+    document.getElementById('s-amount').textContent   = b.payment ? '₱' + Number(b.payment.amount).toFixed(2) : '—';
+    document.getElementById('s-ref').textContent      = b.payment ? b.payment.ref : '—';
+
+    ['b-name','b-contact','b-guests','b-datetime'].forEach(function(id) {
+      document.getElementById(id).value = '';
+    });
+    pendingBookingId = null;
+    currentBookingData = null;
+    selectedRoomId = null; selectedRoomName = ''; selectedRoomRate = 0;
+
+    showScreen('success');
+  } catch(e) {
+    alert('Payment confirmation failed. Please try again.');
+  }
+}
+
+/* ── DEDUP ── */
+function uniqueBookings(arr) {
+  const seen = new Set();
+  return arr.filter(function(b) {
+    const key = b.id !== undefined ? b.id : (b.name + '|' + b.datetime + '|' + b.room_name);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+/* ── VIEW ── */
+async function navView() {
+  showScreen('view');
+  document.getElementById('view-body').innerHTML = '<tr><td colspan="9" class="list-empty">Loading…</td></tr>';
+  try {
+    const raw = await apiFetch('/bookings');
+    const bookings = uniqueBookings(raw);
+    const tbody = document.getElementById('view-body');
+    if (!bookings.length) {
+      tbody.innerHTML = '<tr><td colspan="9" class="list-empty">No reservations found.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = bookings.map(function(b, i) {
+      return '<tr>' +
+        '<td>' + (i+1) + '</td><td>' + b.name + '</td><td>' + b.contact + '</td><td>' + b.guests + '</td>' +
+        '<td>' + (b.room_name || '—') + '</td><td>' + fmtDT(b.datetime) + '</td>' +
+        '<td>' + (b.payment ? b.payment.method : '—') + '</td>' +
+        '<td>' + (b.payment ? '₱' + Number(b.payment.amount).toFixed(2) : '—') + '</td>' +
+        '<td>' + badgeHtml(b.status) + '</td>' +
+        '</tr>';
+    }).join('');
+  } catch(e) {
+    document.getElementById('view-body').innerHTML =
+      '<tr><td colspan="9" class="list-empty" style="color:var(--danger);">Could not load reservations. Is Flask running?</td></tr>';
+  }
+}
+
+/* ── CANCEL ── */
+let selectedCancelId = null;
+
+async function navCancel() {
+  showScreen('cancel-screen');
+  selectedCancelId = null;
+  resetCancelDetail();
+  document.getElementById('cancel-body').innerHTML = '<tr><td colspan="7" class="list-empty">Loading…</td></tr>';
+  try {
+    const raw = await apiFetch('/bookings');
+    const all = uniqueBookings(raw);
+    const tbody = document.getElementById('cancel-body');
+    if (!all.length) {
+      tbody.innerHTML = '<tr><td colspan="7" class="list-empty">No reservations found.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = all.map(function(b, i) {
+      const canCancel = b.status === 'Reserved';
+      const rowClass  = canCancel ? 'class="clickable"' : 'style="opacity:.5;"';
+      const onclick   = canCancel ? 'onclick="selectForCancel(' + b.id + ')"' : '';
+      return '<tr ' + rowClass + ' ' + onclick + ' id="crow-' + b.id + '">' +
+        '<td>' + (i+1) + '</td><td>' + b.name + '</td><td>' + b.contact + '</td><td>' + b.guests + '</td>' +
+        '<td>' + (b.room_name || '—') + '</td><td>' + fmtDT(b.datetime) + '</td>' +
+        '<td>' + badgeHtml(b.status) + '</td>' +
+        '</tr>';
+    }).join('');
+  } catch(e) {
+    document.getElementById('cancel-body').innerHTML =
+      '<tr><td colspan="7" class="list-empty" style="color:var(--danger);">Could not load reservations.</td></tr>';
+  }
+}
+
+function resetCancelDetail() {
+  const panel = document.getElementById('cancel-detail');
+  panel.className = 'cancel-detail-col empty';
+  panel.innerHTML = '<div class="cd-icon">👆</div><h3>Select a Guest</h3>' +
+    '<p class="cd-hint">Click on a <strong style="color:var(--gold-lt);">Reserved</strong> guest from the list to see details and cancel.</p>';
+}
+
+async function selectForCancel(id) {
+  document.querySelectorAll('#cancel-body tr').forEach(function(r) { r.style.background = ''; });
+  const row = document.getElementById('crow-' + id);
+  if (row) row.style.background = 'rgba(26,127,142,.08)';
+  selectedCancelId = id;
+
+  try {
+    const b = await apiFetch('/bookings/' + id);
+    const panel = document.getElementById('cancel-detail');
+    panel.className = 'cancel-detail-col';
+    panel.innerHTML =
+      '<div class="cd-icon">👤</div>' +
+      '<div class="cancel-guest-info">' +
+        '<div class="cg-name">' + b.name + '</div>' +
+        '<div class="cg-row"><span>Contact</span><span>' + b.contact + '</span></div>' +
+        '<div class="cg-row"><span>Guests</span><span>' + b.guests + ' person(s)</span></div>' +
+        '<div class="cg-row"><span>Room</span><span>' + (b.room_name || '—') + '</span></div>' +
+        '<div class="cg-row"><span>Date &amp; Time</span><span>' + fmtDT(b.datetime) + '</span></div>' +
+        '<div class="cg-row"><span>Status</span><span>' + b.status + '</span></div>' +
+      '</div>' +
+      '<button class="btn-cancel-now" onclick="doCancelBooking(' + b.id + ', \'' + b.name.replace(/'/g,"\\'") + '\')">✕ CANCEL THIS RESERVATION</button>';
+  } catch(e) {
+    alert('Could not load booking details.');
+  }
+}
+
+async function doCancelBooking(id, name) {
+  if (!confirm('Cancel reservation for "' + name + '"?\n\nThis cannot be undone.')) return;
+  try {
+    await apiFetch('/bookings/' + id + '/cancel', { method:'POST' });
+    alert('Reservation for "' + name + '" has been cancelled.');
+    navCancel();
+  } catch(e) {
+    alert('Could not cancel reservation. Please try again.');
+  }
+}
+
+/* ── UPDATE ── */
+async function navUpdate() {
+  showScreen('update-list');
+  document.getElementById('update-body').innerHTML = '<tr><td colspan="7" class="list-empty">Loading…</td></tr>';
+  try {
+    const raw = await apiFetch('/bookings');
+    const all = uniqueBookings(raw);
+    const tbody = document.getElementById('update-body');
+    if (!all.length) {
+      tbody.innerHTML = '<tr><td colspan="7" class="list-empty">No reservations found.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = all.map(function(b, i) {
+      const canEdit = b.status !== 'Cancelled';
+      const rowAttr = canEdit
+        ? 'class="clickable" onclick="openEdit(' + b.id + ')"'
+        : 'style="opacity:.5;"';
+      return '<tr ' + rowAttr + '>' +
+        '<td>' + (i+1) + '</td><td>' + b.name + '</td><td>' + b.contact + '</td><td>' + b.guests + '</td>' +
+        '<td>' + (b.room_name || '—') + '</td><td>' + fmtDT(b.datetime) + '</td>' +
+        '<td>' + badgeHtml(b.status) + '</td>' +
+        '</tr>';
+    }).join('');
+  } catch(e) {
+    document.getElementById('update-body').innerHTML =
+      '<tr><td colspan="7" class="list-empty" style="color:var(--danger);">Could not load reservations.</td></tr>';
+  }
+}
+
+async function openEdit(id) {
+  try {
+    const b = await apiFetch('/bookings/' + id);
+    if (b.status === 'Cancelled') { alert('Cannot edit a cancelled reservation.'); return; }
+    pendingBookingId = id;
+    document.getElementById('e-name').value     = b.name;
+    document.getElementById('e-contact').value  = b.contact;
+    document.getElementById('e-guests').value   = b.guests;
+    document.getElementById('e-datetime').value = b.datetime ? b.datetime.slice(0,16) : '';
+    showScreen('edit');
+  } catch(e) {
+    alert('Could not load booking. Please try again.');
+  }
+}
+
+async function doUpdate() {
+  const name    = document.getElementById('e-name').value.trim();
+  const contact = document.getElementById('e-contact').value.trim();
+  const guests  = document.getElementById('e-guests').value.trim();
+  const dt      = document.getElementById('e-datetime').value;
+  if (!name)                        { alert('Please enter the guest name.'); return; }
+  if (!contact)                     { alert('Please enter the contact number.'); return; }
+  if (!guests || parseInt(guests)<1){ alert('Please enter number of guests.'); return; }
+  if (!dt)                          { alert('Please select a date and time.'); return; }
+  try {
+    await apiFetch('/bookings/' + pendingBookingId, {
+      method:'PUT',
+      body:JSON.stringify({ name, contact, guests:parseInt(guests), datetime:dt })
+    });
+    alert('Reservation updated successfully!');
+    navUpdate();
+  } catch(e) {
+    alert('Update failed. Please try again.');
+  }
+}
+</script>
+</body>
+</html>
